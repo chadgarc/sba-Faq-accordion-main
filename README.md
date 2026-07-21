@@ -2,6 +2,8 @@
 
 ![Design preview for the FAQ accordion coding challenge](preview.jpg)
 
+## [Click here to visit this challenge](https://www.frontendmentor.io/challenges/faq-accordion-wyfFdeBwBz)
+
 This project is a custom implementation of the **FAQ Accordion** challenge from Frontend Mentor.  
 Even though it looks like a simple component, the development ended up being a great practical exercise to understand:
 
@@ -162,10 +164,10 @@ This worked, but the container would stretch too much on larger screens, causing
 
 To fix this, I applied:
 
-- a **maximum width** to keep the layout stable,
-- a **minimum height** to prevent the accordion from collapsing too tightly,
+- A **maximum width** to keep the layout stable,
+- A **minimum height** to prevent the accordion from collapsing too tightly,
 - **responsive media queries** to adjust spacing and proportions,
-- and Bootstrap’s grid classes together with custom CSS.
+- And Bootstrap’s grid classes together with custom CSS.
 
 This combination gave me much better control over the layout while still keeping it responsive.  
 It also prevented unwanted stretching and kept the design visually consistent across different screen sizes.
@@ -182,7 +184,7 @@ By mixing:
 - **Bootstrap (CDN)** for structure and behavior,
 - **Sass (SCSS)** for cleaner and more organized styling,
 - **custom CSS overrides** for fine‑tuning,
-- and **media queries** for responsive adjustments,
+- And **media queries** for responsive adjustments,
 
 I was able to build a solution that was both flexible and maintainable.
 
