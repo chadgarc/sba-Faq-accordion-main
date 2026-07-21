@@ -1,0 +1,39 @@
+@use 'title';
+@use 'content';
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;600;700&family=Outfit:wght@100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+
+body{
+    background-color: hsl(275, 100%, 97%);
+}
+
+.bg-img{
+    width: 100vw;
+    height: 34vh;
+    position: absolute;
+    background-image: url("../assets/images/background-pattern-desktop.svg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    z-index: 0;
+}
+
+main{
+    min-height: 34rem;
+    max-width: 37rem;
+    z-index: 1;
+}
+
+@media (max-width: 800px) {
+    html{
+        font-size: 14.5px;
+    }
+
+    .bg-img{
+        height: 31vh;
+        background-image: url("../assets/images/background-pattern-mobile.svg");
+    }
+
+    .space{
+        width: 2.1rem;
+    }
+}

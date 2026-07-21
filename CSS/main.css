@@ -1,0 +1,87 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;600;700&family=Outfit:wght@100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap");
+.star {
+  margin-left: 1.3rem;
+  width: 2rem;
+}
+
+.title {
+  font-size: 3rem;
+  font-family: "Work Sans", sans-serif;
+  font-weight: 700;
+}
+
+.accordion-button {
+  font-family: "Work Sans", sans-serif;
+  font-weight: 600;
+  font-size: 1.1rem;
+  display: flex;
+  justify-content: space-between;
+}
+.accordion-button:hover {
+  color: purple;
+}
+.accordion-button:after {
+  background-image: url("../assets/images/icon-plus.svg");
+}
+
+.accordion-button:not(.collapsed):after {
+  background-image: url("../assets/images/icon-minus.svg");
+}
+
+.accordion-item {
+  border: none !important;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.item-1, .item-2, .item-3 {
+  border-bottom: 0.0625rem solid hsla(0, 0%, 91%, 0.664) !important;
+}
+
+.accordion-body {
+  font-family: "Work Sans", sans-serif;
+  font-weight: 400;
+}
+
+.label {
+  flex-grow: 1;
+}
+
+.space {
+  width: 3.2rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+body {
+  background-color: hsl(275, 100%, 97%);
+}
+
+.bg-img {
+  width: 100vw;
+  height: 34vh;
+  position: absolute;
+  background-image: url("../assets/images/background-pattern-desktop.svg");
+  background-size: cover;
+  background-repeat: no-repeat;
+  z-index: 0;
+}
+
+main {
+  min-height: 34rem;
+  max-width: 37rem;
+  z-index: 1;
+}
+
+@media (max-width: 800px) {
+  html {
+    font-size: 14.5px;
+  }
+  .bg-img {
+    height: 31vh;
+    background-image: url("../assets/images/background-pattern-mobile.svg");
+  }
+  .space {
+    width: 2.1rem;
+  }
+}/*# sourceMappingURL=main.css.map */

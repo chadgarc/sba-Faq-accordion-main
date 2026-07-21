@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  
+  <title>Frontend Mentor | FAQ accordion</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <link rel="stylesheet" href="./CSS/main.css">
+
+</head>
+<body class="d-flex
+            vh-100">
+
+  <div class="bg-img"> 
+
+  </div>
+
+  <main class="d-flex
+              flex-column
+              justify-content-center
+              align-items-center
+              bg-white
+              mx-auto
+              my-auto
+              col-11
+              col-sm-11
+              col-md-8
+              gap-3
+              border
+              rounded-4
+              p-3
+              pt-5
+              main-content">
+    <header class="d-flex
+                  w-100
+                  gap-4
+                  justify-content-start
+                  align-items-center">
+      <img class="star" src="./assets/images/icon-star.svg" alt="star icon">
+      <h1 class="title
+                m-0">
+        FAQs
+      </h1>
+    </header>
+    
+    <section class="accordion
+                    mb-auto"
+            id="faqAccordion">
+      <div class="accordion-item item-1">
+        <h2 class="accordion-header 
+                  header-one"
+                  id="headingOne">
+          <button class="accordion-button collapsed" 
+                  type="button" 
+                  data-bs-toggle="collapse"
+                  data-bs-target="#collapseOne" 
+                  aria-expanded="true" 
+                  aria-controls="collapseOne">
+            <span class="label">What is Frontend Mentor, and how will it help me?</span>
+
+            <span class="space"></span>
+          </button>
+        </h2>
+
+        <div id="collapseOne"
+              class="accordion-collapse
+                    collapse"
+              aria-labelledby="headingOne"
+              data-bs-parent="#faqAccordion">
+          <p class="accordion-body">
+            Frontend Mentor offers realistic coding challenges to help developers improve their 
+            frontend coding skills with projects in HTML, CSS, and JavaScript. It's suitable for 
+            all levels and ideal for portfolio building.
+          </p>
+        </div>
+      </div>
+      
+      <div class="accordion-item item-2">
+        <h2 class="accordion-header 
+                  
+                  header-two"
+                  id="headingTwo">
+          <button class="accordion-button collapsed" 
+                  type="button" 
+                  data-bs-toggle="collapse"
+                  data-bs-target="#collapseTwo" 
+                  aria-expanded="false" 
+                  aria-controls="collapseTwo">
+            <span class="label">Is Frontend Mentor free?</span>
+            <span class="space"></span>
+          </button>
+        </h2>
+        <div id="collapseTwo"
+              class="accordion-collapse
+                    collapse"
+              aria-labelledby="headingTwo"
+              data-bs-parent="#faqAccordion">
+          <p class="accordion-body">
+            Yes, Frontend Mentor offers both free and premium coding challenges, with the free 
+            option providing access to a range of projects suitable for all skill levels.
+          </p>
+        </div>
+      </div>
+
+      <div class="accordion-item item-3">
+        <h2 class="accordion-header 
+                  
+                  header-three"
+                  id="headingThree">
+          <button class="accordion-button collapsed" 
+                  type="button" 
+                  data-bs-toggle="collapse"
+                  data-bs-target="#collapseThree" 
+                  aria-expanded="false" 
+                  aria-controls="collapseThree">
+            <span class="label">Can I use Frontend Mentor projects in my portfolio?</span>
+            <span class="space"></span>
+          </button>
+        </h2>
+        <div id="collapseThree"
+              class="accordion-collapse
+                    collapse"
+              aria-labelledby="headingThree"
+              data-bs-parent="#faqAccordion">
+          <p class="accordion-body">
+            Yes, you can use projects completed on Frontend Mentor in your portfolio. It's an excellent
+            way to showcase your skills to potential employers!
+          </p>
+        </div>
+      </div>
+
+      <div class="accordion-item item-4">
+        <h2 class="accordion-header 
+                  
+                  header-four"
+                  id="headingFour">
+          <button class="accordion-button collapsed" 
+                  type="button" 
+                  data-bs-toggle="collapse"
+                  data-bs-target="#collapseFour" 
+                  aria-expanded="false" 
+                  aria-controls="collapseFour">
+            <span class="label">How can I get help if I'm stuck on a challenge?</span>
+            <span class="space"></span>
+          </button>
+        </h2>
+        <div id="collapseFour"
+              class="accordion-collapse
+                    collapse"
+              aria-labelledby="headingFour"
+              data-bs-parent="#faqAccordion">
+          <p class="accordion-body">
+            The best place to get help is inside Frontend Mentor's Discord community. There's a help 
+            channel where you can ask questions and seek support from other community members.
+          </p>
+          <span class="space"></span>
+        </div>
+      </div>
+      
+    </section>
+
+  </main>
+
+</body>
+</html>

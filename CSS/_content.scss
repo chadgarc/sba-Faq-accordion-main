@@ -1,0 +1,46 @@
+
+.accordion-button {
+    font-family: "Work Sans", sans-serif;
+    font-weight: 600;
+    font-size: 1.1rem;
+    display: flex;
+    justify-content: space-between;
+    &:hover {
+        color: purple;
+    }
+    &:after{
+        background-image: url("../assets/images/icon-plus.svg");
+        
+    }
+}
+
+.accordion-button:not(.collapsed){
+    &:after{
+        background-image: url("../assets/images/icon-minus.svg");
+    }
+}
+
+.accordion-item {
+    border: none !important;
+    margin-top: .5rem;
+    margin-bottom: .5rem;
+}
+
+.item-1, .item-2, .item-3{
+    border-bottom: 0.0625rem solid hsla(0, 0%, 91%, 0.664)!important;
+}
+
+.accordion-body{
+    font-family: "Work Sans", sans-serif;
+    font-weight: 400;
+}
+
+.label{
+    flex-grow: 1;
+}
+
+.space{
+    width: 3.2rem;
+    height: 1rem;
+    flex-shrink: 0;
+}
