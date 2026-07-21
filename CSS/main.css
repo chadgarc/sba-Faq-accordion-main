@@ -81,6 +81,9 @@ main {
     height: 31vh;
     background-image: url("../assets/images/background-pattern-mobile.svg");
   }
+  .title {
+    font-size: 2.5rem;
+  }
   .space {
     width: 2.1rem;
   }

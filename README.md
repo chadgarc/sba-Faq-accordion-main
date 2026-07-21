@@ -2,108 +2,208 @@
 
 ![Design preview for the FAQ accordion coding challenge](preview.jpg)
 
-## Welcome! 👋
+This project is a custom implementation of the **FAQ Accordion** challenge from Frontend Mentor.  
+Even though it looks like a simple component, the development ended up being a great practical exercise to understand:
 
-Thanks for checking out this front-end coding challenge.
+- How Bootstrap's accordion really works,
+- How to override CDN styles correctly,
+- How pseudo-elements behave,
+- How to avoid background image distortion,
+- How to build a stable layout,
+- And how to integrate Sass into a lightweight workflow.
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects.
+---
 
-**To do this challenge, you need a basic understanding of HTML, CSS and JavaScript.**
+## 🚀 Technologies Used
 
-## The challenge
+- **HTML5**
+- **CSS3**
+- **Sass (SCSS)**
+- **Bootstrap 5 (CDN)**
 
-Your challenge is to build out this FAQ accordion and get it looking as close to the design as possible.
+---
 
-You can use any tools you like to help you complete the challenge. So if you've got something you'd like to practice, feel free to give it a go.
+## 🧩 Challenges & Solutions
 
-Your users should be able to:
+### 1. Bootstrap Accordion Arrow (`::after`)
+Bootstrap uses a pseudo-element for the accordion arrow:
 
-- Hide/Show the answer to a question when the question is clicked
-- Navigate the questions and hide/show answers using keyboard navigation alone
-- View the optimal layout for the interface depending on their device's screen size
-- See hover and focus states for all interactive elements on the page
+```css
+.accordion-button::after {
+  margin-left: auto;
+}
+```
 
-### Want some support on the challenge? 
+This causes:
 
-[Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+The text to push the arrow, gap not working, margin not working, padding not working,
+justify-content not working.
 
-## Where to find everything
+Solution:  
+Create an internal spacer element inside the button:
 
-Your task is to build out the project to the designs inside the `/design` folder. You will find both a mobile and a desktop version of the design.
+```html
+<button class="accordion-button collapsed">
+  <span class="label">Question</span>
+  <span class="arrow-space"></span>
+</button>
+```
 
-The designs are in JPG static format. Using JPGs will mean that you'll need to use your best judgment for styles such as `font-size`, `padding` and `margin`.
+```css
+.accordion-button {
+  display: flex;
+  align-items: center;
+}
 
-If you would like the Figma design file to inspect the design in more detail, you can [subscribe as a PRO member](https://www.frontendmentor.io/pro).
+.label {
+  flex-grow: 1;
+}
 
-All the required assets for this project are in the `/assets` folder. The images are already exported for the correct screen size and optimized.
+.arrow-space {
+  width: 2rem;
+  flex-shrink: 0;
+}
 
-We also include variable and static font files for the required fonts for this project. You can choose to either link to Google Fonts or use the local font files to host the fonts yourself. Note that we've removed the static font files for the font weights that aren't needed for this project.
+```
 
-There is also a `style-guide.md` file containing the information you'll need, such as color palette and fonts.
+2. Overriding Bootstrap Padding
+Bootstrap uses strong selectors like:
 
-## Using AI coding assistants
+```css
+.accordion-button:not(.collapsed)
+```
 
-We've included two files to help you if you're using AI coding assistants (like Claude, GitHub Copilot, Cursor, etc.) while working on this challenge:
+My custom styles were not applying.
 
-- `AGENTS.md` - Contains detailed instructions for AI assistants on how to help you with this challenge. It's tailored to this challenge's difficulty level, so the AI will provide guidance appropriate to your learning stage—offering more support for beginner challenges and encouraging more independence on advanced ones.
-- `CLAUDE.md` - A pointer file that directs Claude-based tools to the AGENTS.md instructions.
+Solution:
 
-**How to use them:** You don't need to do anything! These files are automatically detected by most AI coding tools. The AI will read them and adjust its behavior to be a better learning partner—guiding you toward solutions rather than just giving you the answers.
+```css
+.accordion-button:not(.collapsed) {
+  padding-left: 0 !important;
+}
+```
 
-**Note:** These files are designed to help you *learn*, not to do the work for you. The AI is instructed to ask questions, give hints, and explain concepts rather than writing complete solutions.
+Also, in order to change the arrow for another image, first we need the class
+and then the state pseudoclass after, and change the background image
 
-## Building your project
+```css
+.accordion-button {
+    &:after{
+        background-image: url("../assets/images/icon-plus.svg");
+        
+    }
+}
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
+.accordion-button:not(.collapsed){
+    &:after{
+        background-image: url("../assets/images/icon-minus.svg");
+    }
+}
+```
 
-1. Initialize your project as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/).
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+3. Spacing Between Accordion Items
+Bootstrap collapses .accordion-item elements together.
 
-## Deploying your project
+Solution:  
+Use gap on the accordion container:
 
-As mentioned above, there are many ways to host your project for free. Our recommended hosts are:
+```css
+.accordion-item {
+    border: none !important;
+    margin-top: .5rem;
+    margin-bottom: .5rem;
+}
+```
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+4. Divider Line Between Items
+To add a clean line between each toggle:
 
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://www.frontendmentor.io/guides/hosting-your-solution).
+```css
+.item-1, .item-2, .item-3{
+    border-bottom: 0.0625rem solid hsla(0, 0%, 91%, 0.664)!important;
+}
+```
 
-## Create a custom `README.md`
+5. Background Image Distortion on Large Screens
+The background image was designed for 1440px, but my laptop screen is wider (1660px+).
+Using cover cropped the image, contain left empty space, and auto made it too small.
 
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
+Final Solution:  
+Place the background as an <div> behind the content fixing the height:
 
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
+```html
+<div class="bg-img"> </div>
+```
 
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
+```css
+.bg-img{
+    width: 100vw;
+    height: 34vh;
+    position: absolute;
+    background-image: url("../assets/images/background-pattern-desktop.svg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    z-index: 0;
+}
+```
 
-## Submitting your solution
+And bring the content fordward
+```css
+main{
+    z-index: 1;
+}
+```
 
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://www.frontendmentor.io/guides/how-to-submit-solutions) for tips on how to do this.
+## 📐 Layout & Main Container Adjustments
 
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
+During development, the `<main>` container went through several iterations.  
+At first, I relied entirely on Bootstrap’s `col` classes to let the layout adapt naturally.  
+This worked, but the container would stretch too much on larger screens, causing the accordion and the background image to deform visually.
 
-## Sharing your solution
+To fix this, I applied:
 
-There are multiple places you can share your solution:
+- a **maximum width** to keep the layout stable,
+- a **minimum height** to prevent the accordion from collapsing too tightly,
+- **responsive media queries** to adjust spacing and proportions,
+- and Bootstrap’s grid classes together with custom CSS.
 
-1. Share your solution page in the **#finished-projects** channel of our [community](https://www.frontendmentor.io/community).
-2. Share on [X (formerly Twitter)](https://x.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in your post. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on [LinkedIn](https://www.linkedin.com/company/frontend-mentor/).
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
+This combination gave me much better control over the layout while still keeping it responsive.  
+It also prevented unwanted stretching and kept the design visually consistent across different screen sizes.
 
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback.
+---
 
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
+## 🛠️ Mixing Tools: Bootstrap + Sass + Custom CSS
 
-## Got feedback for us?
+One of the biggest lessons from this project is that you don’t need to rely on a single tool.  
+Using Bootstrap alone wasn’t enough for the level of control I wanted, and using only custom CSS would have required rewriting many components.
 
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
+By mixing:
 
-This challenge is completely free. Please share it with anyone who will find it useful for practice.
+- **Bootstrap (CDN)** for structure and behavior,
+- **Sass (SCSS)** for cleaner and more organized styling,
+- **custom CSS overrides** for fine‑tuning,
+- and **media queries** for responsive adjustments,
 
-**Have fun building!** 🚀
+I was able to build a solution that was both flexible and maintainable.
+
+Sass especially helped keep the stylesheet readable and prevented the CSS from becoming messy or repetitive.  
+It made it easier to visualize the entire styling logic and organize overrides for Bootstrap’s accordion component.
+
+
+# Conclusion
+This project turned out to be much deeper than expected.
+It helped me understand:
+
+- How Bootstrap structures its components,
+
+- How to override CDN styles properly,
+
+- How pseudo-elements behave,
+
+- How to avoid background distortion on large screens,
+
+- How to build a stable layout,
+
+- And how to integrate Sass smoothly.
+
+A great exercise to improve my control over SASS and Bootstrap.
